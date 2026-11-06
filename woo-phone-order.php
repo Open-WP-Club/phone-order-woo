@@ -1,6 +1,7 @@
 <?php
 /**
  * Plugin Name: Phone Order for WooCommerce
+ * Tested up to: 7.1.4
  * Plugin URI:  https://openwpclub.com/plugins/phone-order-for-woocommerce/
  * Description: Fast order creation with just a phone number for WooCommerce. Modern WordPress 6.9+ compatible plugin with Gutenberg blocks and Interactivity API.
  * Author:      OpenWPClub.com
@@ -11,7 +12,7 @@
  * Requires at least: 6.9
  * Requires PHP: 8.0
  * WC requires at least: 9.0
- * WC tested up to: 9.5
+ * WC tested up to: 11.2.2
  * License:     GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  *
