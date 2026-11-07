@@ -7,6 +7,7 @@
 
 # Build output
 /build
+/dist
 
 # IDE
 .idea
@@ -19,9 +20,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Composer
-composer.lock
+# Composer lock file is tracked for reproducible CI.
 
 # Package managers
-package-lock.json
 yarn.lock

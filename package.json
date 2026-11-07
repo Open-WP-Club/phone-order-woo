@@ -1,11 +1,11 @@
 {
   "name": "phone-order-for-woocommerce",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Fast order creation with just a phone number for WooCommerce",
   "author": "OpenWPClub",
   "license": "GPL-2.0-or-later",
   "scripts": {
-    "build": "wp-scripts build src-js/blocks/phone-order/index.js src-js/blocks/phone-order/view.js --output-path=build/phone-order-block",
+    "build": "wp-scripts build src-js/blocks/phone-order/index.js src-js/blocks/phone-order/view.js --output-path=build/phone-order-block && node -e \"require('node:fs').copyFileSync('src-js/blocks/phone-order/block.json', 'build/phone-order-block/block.json')\"",
     "start": "wp-scripts start src-js/blocks/phone-order/index.js src-js/blocks/phone-order/view.js --output-path=build/phone-order-block",
     "format": "wp-scripts format",
     "lint:css": "wp-scripts lint-style",
@@ -13,10 +13,13 @@
     "packages-update": "wp-scripts packages-update"
   },
   "devDependencies": {
-    "@babel/runtime": "^7.28.4",
-    "@wordpress/scripts": "^28.0.0"
+    "@babel/runtime": "^8.1.0",
+    "@wordpress/scripts": "^37.1.0"
   },
   "dependencies": {
-    "@wordpress/interactivity": "^6.9.0"
+    "@wordpress/interactivity": "^8.1.0"
+  },
+  "overrides": {
+    "serialize-javascript": "^7.1.4"
   }
 }

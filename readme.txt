@@ -4,7 +4,7 @@ Tags: woocommerce, phone order, quick order, one-click order, simple checkout, g
 Requires at least: 6.9
 Tested up to: 7.1.4
 Requires PHP: 8.0
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,14 @@ Yes! The plugin is fully compatible with WooCommerce's High Performance Order St
 
 == Changelog ==
 
+= 2.0.1 =
+* Updated JavaScript build tools and WordPress/WooCommerce analysis dependencies.
+* Fixed security audit and locked dependency versions for reproducible builds.
+* Fixed release archives to include PHP classes, autoloader, and compiled block assets.
+* Fixed block form output, frontend script loading, and stylesheet metadata.
+* Fixed order creation error handling and HPOS-compatible analytics storage.
+* Added CI checks for block builds and metadata assets.
+
 = 2.0.0 =
 * **NEW:** Gutenberg block for phone order form
 * **NEW:** WordPress Interactivity API integration for reactive UI
@@ -107,6 +115,9 @@ Yes! The plugin is fully compatible with WooCommerce's High Performance Order St
 * Initial release
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Maintenance update with dependency updates, reliable release packaging, block rendering fixes, and HPOS analytics fixes.
 
 = 2.0.0 =
 Major modernization update with Gutenberg blocks, Interactivity API, and analytics dashboard. Requires WordPress 6.9+, PHP 8.0+, and WooCommerce 9.0+.

@@ -194,11 +194,14 @@ final class PhoneOrderBlock {
 		);
 
 		// Render form using FormRenderer.
-		FormRenderer::get_instance()->shortcode_handler(
+		$form = FormRenderer::get_instance()->shortcode_handler(
 			array(
 				'product_id' => $product_id,
 			)
 		);
+
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- FormRenderer escapes the form markup.
+		echo $form;
 
 		echo '</div>';
 

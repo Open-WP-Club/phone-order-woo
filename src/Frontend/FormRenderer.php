@@ -164,8 +164,8 @@ final class FormRenderer {
 			$should_load = true;
 		}
 
-		// Load if shortcode is present.
-		if ( $post instanceof \WP_Post && has_shortcode( $post->post_content, 'woo_phone_order' ) ) {
+		// Load for shortcode and block forms on regular pages too.
+		if ( $post instanceof \WP_Post && ( has_shortcode( $post->post_content, 'woo_phone_order' ) || has_block( 'openwpclub/phone-order', $post ) ) ) {
 			$should_load = true;
 		}
 

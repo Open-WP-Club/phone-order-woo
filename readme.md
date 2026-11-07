@@ -154,7 +154,16 @@ WordPress Interactivity API is a modern framework for building reactive, dynamic
 
 ## Changelog
 
-### Version 2.0.0 (Latest)
+### Version 2.0.1 (Latest)
+
+- Updated build tools and WordPress/WooCommerce analysis dependencies.
+- Fixed security audit and added dependency lock files for reproducible builds.
+- Fixed release packaging to include PHP classes, autoloader, and block assets.
+- Fixed block form rendering, frontend script loading, and stylesheet metadata.
+- Fixed order creation error handling and HPOS analytics storage.
+- Added CI validation of block builds and metadata assets.
+
+### Version 2.0.0
 
 **New Features:**
 - Gutenberg block for phone order form

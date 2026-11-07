@@ -125,7 +125,7 @@ final class AjaxHandler {
 				)
 			);
 
-			if ( ! $order ) {
+			if ( is_wp_error( $order ) || ! $order ) {
 				throw new Exception( __( 'Failed to create order', 'woocommerce-phone-order' ) );
 			}
 
@@ -344,8 +344,12 @@ final class AjaxHandler {
 			'ip_address' => $this->get_client_ip(),
 		);
 
-		// Store in custom table or post meta.
-		add_post_meta( $order_id, '_phone_order_analytics', $analytics );
+		// Use WooCommerce CRUD so analytics are stored correctly with HPOS.
+		$order = wc_get_order( $order_id );
+		if ( $order ) {
+			$order->update_meta_data( '_phone_order_analytics', $analytics );
+			$order->save();
+		}
 
 		// Fire analytics hook.
 		do_action( 'wc_phone_order_analytics_tracked', $analytics );
