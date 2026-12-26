@@ -1,0 +1,17 @@
+# Files left out of the plugin zip built by the release workflow.
+.git
+.gitignore
+.github
+.claude
+.distignore
+.phpcs.xml.dist
+node_modules
+/src-js
+/readme.md
+/composer.json
+/composer.lock
+/package.json
+/package-lock.json
+/phpstan.neon
+.DS_Store
+*.log
