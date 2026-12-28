@@ -43,6 +43,7 @@
 				formData.append('phone', phone);
 				formData.append('product_id', productId);
 				formData.append('nonce', wooPhoneOrderParams.nonce);
+				appendVariation(formData, productId);
 
 				fetch(wooPhoneOrderParams.ajaxUrl, {
 					method: 'POST',
@@ -68,6 +69,22 @@
 					button.textContent = originalText;
 				});
 			});
+		});
+	}
+
+	/**
+	 * Add the variation chosen in the product's add-to-cart form, so a
+	 * variable product is ordered in the chosen size, colour, etc.
+	 */
+	function appendVariation(formData, productId) {
+		var cart = document.querySelector('form.variations_form[data-product_id="' + productId + '"]');
+		if (!cart) return;
+		var variation = cart.querySelector('input[name="variation_id"]');
+		if (variation && variation.value) {
+			formData.append('variation_id', variation.value);
+		}
+		cart.querySelectorAll('[name^="attribute_"]').forEach(function(field) {
+			formData.append(field.name, field.value);
 		});
 	}
 

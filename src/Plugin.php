@@ -34,7 +34,7 @@ final class Plugin {
 	 *
 	 * @var string
 	 */
-	public const VERSION = '2.0.1';
+	public const VERSION = '2.0.2';
 
 	/**
 	 * Minimum PHP version

@@ -154,7 +154,13 @@ WordPress Interactivity API is a modern framework for building reactive, dynamic
 
 ## Changelog
 
-### Version 2.0.1 (Latest)
+### Version 2.0.2 (Latest)
+
+- Variable products are ordered as the variation chosen on the page, with its stock reduced; without one the form asks for the options.
+- Signed-in customers' phone orders go to their own account.
+- No second guest account for the same phone with a persistent object cache.
+
+### Version 2.0.1
 
 - Updated build tools and WordPress/WooCommerce analysis dependencies.
 - Fixed security audit and added dependency lock files for reproducible builds.

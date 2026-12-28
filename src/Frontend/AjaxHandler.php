@@ -12,6 +12,7 @@ namespace OpenWPClub\PhoneOrder\Frontend;
 
 use OpenWPClub\PhoneOrder\Settings\Settings;
 use WC_Product;
+use WC_Product_Variation;
 use WP_User;
 use Exception;
 
@@ -97,6 +98,21 @@ final class AjaxHandler {
 				);
 			}
 
+			// A variable product is ordered as the variation chosen on the page.
+			$variation_attributes = array();
+			if ( $product->is_type( 'variable' ) ) {
+				$variation = $this->get_variation_from_request( $product );
+				if ( null === $variation ) {
+					wp_send_json_error(
+						array(
+							'message' => __( 'Please choose the product options first', 'woocommerce-phone-order' ),
+						)
+					);
+				}
+				$product              = $variation['product'];
+				$variation_attributes = $variation['attributes'];
+			}
+
 			if ( ! $product->is_purchasable() ) {
 				wp_send_json_error(
 					array(
@@ -114,8 +130,9 @@ final class AjaxHandler {
 				);
 			}
 
-			// Create or get customer.
-			$customer_id = $this->get_or_create_customer( $phone );
+			// A signed-in customer orders on their own account; a visitor is
+			// matched by phone or gets a guest account.
+			$customer_id = is_user_logged_in() ? get_current_user_id() : $this->get_or_create_customer( $phone );
 
 			// Create order.
 			$order = wc_create_order(
@@ -130,7 +147,7 @@ final class AjaxHandler {
 			}
 
 			// Add product to order.
-			$order->add_product( $product, 1 );
+			$order->add_product( $product, 1, $variation_attributes ? array( 'variation' => $variation_attributes ) : array() );
 
 			// Set order details.
 			$order->set_billing_phone( $phone );
@@ -170,6 +187,41 @@ final class AjaxHandler {
 				)
 			);
 		}
+	}
+
+	/**
+	 * The variation chosen for a variable product, with its attribute values.
+	 * Attributes the variation leaves open ("any") take the posted value.
+	 *
+	 * @param WC_Product $variable Variable product.
+	 * @return array{product: WC_Product, attributes: array<string, string>}|null
+	 */
+	private function get_variation_from_request( WC_Product $variable ): ?array {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in handle_submit().
+		$variation_id = isset( $_POST['variation_id'] ) ? absint( $_POST['variation_id'] ) : 0;
+		$variation    = $variation_id ? wc_get_product( $variation_id ) : null;
+
+		if ( ! $variation instanceof WC_Product_Variation || $variation->get_parent_id() !== $variable->get_id() ) {
+			return null;
+		}
+
+		$attributes = array();
+		foreach ( $variation->get_variation_attributes() as $key => $value ) {
+			$value = (string) $value;
+			if ( '' === $value ) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in handle_submit().
+				$value = isset( $_POST[ $key ] ) ? sanitize_title( wp_unslash( $_POST[ $key ] ) ) : '';
+				if ( '' === $value ) {
+					return null;
+				}
+			}
+			$attributes[ $key ] = $value;
+		}
+
+		return array(
+			'product'    => $variation,
+			'attributes' => $attributes,
+		);
 	}
 
 	/**
@@ -228,8 +280,12 @@ final class AjaxHandler {
 			return $customer_id;
 		}
 
-		// Create new guest customer.
-		return $this->create_guest_customer( $phone );
+		// Create new guest customer, and remember it: the lookup above cached
+		// "no customer", which would create another account for the next order.
+		$customer_id = $this->create_guest_customer( $phone );
+		wp_cache_set( 'wc_phone_order_customer_' . md5( $phone ), $customer_id, 'wc_phone_order', HOUR_IN_SECONDS );
+
+		return $customer_id;
 	}
 
 	/**

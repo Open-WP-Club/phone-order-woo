@@ -46,6 +46,20 @@ const { state } = store('phone-order', {
 				formData.append('product_id', productId);
 				formData.append('nonce', wooPhoneOrderParams.nonce);
 
+				// The variation chosen in this product's add-to-cart form, if any.
+				const cart = document.querySelector(
+					`form.variations_form[data-product_id="${productId}"]`
+				);
+				if (cart) {
+					const variation = cart.querySelector('input[name="variation_id"]');
+					if (variation && variation.value) {
+						formData.append('variation_id', variation.value);
+					}
+					cart.querySelectorAll('[name^="attribute_"]').forEach((field) => {
+						formData.append(field.name, field.value);
+					});
+				}
+
 				const response = yield fetch(wooPhoneOrderParams.ajaxUrl, {
 					method: 'POST',
 					body: formData,

@@ -6,7 +6,7 @@
  * Description: Fast order creation with just a phone number for WooCommerce. Modern WordPress 6.9+ compatible plugin with Gutenberg blocks and Interactivity API.
  * Author:      OpenWPClub.com
  * Author URI:  https://openwpclub.com/
- * Version:     2.0.1
+ * Version:     2.0.2
  * Text Domain: woocommerce-phone-order
  * Domain Path: /languages/
  * Requires at least: 6.9

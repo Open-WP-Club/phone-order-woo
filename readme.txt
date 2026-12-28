@@ -4,7 +4,7 @@ Tags: woocommerce, phone order, quick order, one-click order, simple checkout, g
 Requires at least: 6.9
 Tested up to: 7.1.4
 Requires PHP: 8.0
-Stable tag: 2.0.1
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,11 @@ Yes! The plugin is fully compatible with WooCommerce's High Performance Order St
 3. Order created in admin
 
 == Changelog ==
+
+= 2.0.2 =
+* Fixed orders for variable products: the order now holds the variation chosen on the page (size, colour) and reduces its stock, instead of the parent product without options at its lowest price. Without a chosen variation the form asks for the options.
+* Fixed orders by signed-in customers going to the account matched by phone or to a new guest account; they go to the customer's own account.
+* Fixed a second guest account for the same phone number with a persistent object cache.
 
 = 2.0.1 =
 * Updated JavaScript build tools and WordPress/WooCommerce analysis dependencies.
