@@ -13,7 +13,6 @@
     "packages-update": "wp-scripts packages-update"
   },
   "devDependencies": {
-    "@babel/runtime": "^8.1.0",
     "@wordpress/scripts": "^37.1.0"
   },
   "dependencies": {
