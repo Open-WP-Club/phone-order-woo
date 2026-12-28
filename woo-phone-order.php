@@ -10,7 +10,7 @@
  * Text Domain: woocommerce-phone-order
  * Domain Path: /languages/
  * Requires at least: 6.9
- * Requires PHP: 8.0
+ * Requires PHP: 8.2
  * WC requires at least: 9.0
  * WC tested up to: 11.2.2
  * License:     GPL-2.0-or-later
