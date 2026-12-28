@@ -26,7 +26,7 @@ Modern phone-based order creation with Gutenberg blocks and WordPress Interactiv
 
 - WordPress 6.9 or higher
 - WooCommerce 9.0 or higher
-- PHP 8.0 or higher
+- PHP 8.2 or higher
 
 ## Installation
 
@@ -129,7 +129,7 @@ add_filter('wc_phone_order_settings', function($settings) {
 ## Frequently Asked Questions
 
 **What's new in version 2.0?**
-Version 2.0 is a complete modernization with Gutenberg blocks, WordPress Interactivity API for reactive interfaces, analytics dashboard, and requires WordPress 6.9+ with PHP 8.0+.
+Version 2.0 is a complete modernization with Gutenberg blocks, WordPress Interactivity API for reactive interfaces, analytics dashboard, and requires WordPress 6.9+ with PHP 8.2+.
 
 **Can customers order multiple products?**
 No, this is designed for quick single-product orders. Customers should use regular checkout for complex orders.
