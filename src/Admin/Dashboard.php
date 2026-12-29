@@ -336,6 +336,16 @@ final class Dashboard {
 									</label>
 								</td>
 							</tr>
+							<tr>
+								<th scope="row"><?php esc_html_e( 'Uninstall', 'woocommerce-phone-order' ); ?></th>
+								<td>
+									<label>
+										<input type="checkbox" name="wc_phone_order_keep_data" value="yes" <?php checked( 'yes', get_option( 'wc_phone_order_keep_data' ) ); ?> />
+										<?php esc_html_e( 'Keep data when the plugin is deleted', 'woocommerce-phone-order' ); ?>
+									</label>
+									<p class="description"><?php esc_html_e( 'When unticked, deleting the plugin from the Plugins screen also removes its settings and data.', 'woocommerce-phone-order' ); ?></p>
+								</td>
+							</tr>
 						</tbody>
 					</table>
 
@@ -390,6 +400,7 @@ final class Dashboard {
 			'wc_phone_order_form_button_text'      => isset( $_POST['form_button_text'] ) ? sanitize_text_field( wp_unslash( $_POST['form_button_text'] ) ) : '',
 			'wc_phone_order_out_of_stock_behavior' => isset( $_POST['out_of_stock_behavior'] ) ? sanitize_key( wp_unslash( $_POST['out_of_stock_behavior'] ) ) : 'hide',
 			'wc_phone_order_enable_analytics'      => isset( $_POST['enable_analytics'] ) ? 'yes' : 'no',
+			'wc_phone_order_keep_data'             => isset( $_POST['wc_phone_order_keep_data'] ) ? 'yes' : 'no',
 		);
 
 		foreach ( $settings_to_save as $key => $value ) {
