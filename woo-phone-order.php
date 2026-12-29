@@ -35,11 +35,11 @@ if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
  */
 function wc_phone_order_init(): void {
 	// Check PHP version
-	if ( version_compare( PHP_VERSION, '8.0', '<' ) ) {
+	if ( version_compare( PHP_VERSION, '8.2', '<' ) ) {
 		add_action( 'admin_notices', function () {
 			printf(
 				'<div class="error"><p>%s</p></div>',
-				esc_html__( 'Phone Order for WooCommerce requires PHP 8.0 or higher. Please update your PHP version.', 'woocommerce-phone-order' )
+				esc_html__( 'Phone Order for WooCommerce requires PHP 8.2 or higher. Please update your PHP version.', 'woocommerce-phone-order' )
 			);
 		} );
 		return;

@@ -95,7 +95,7 @@ woo-phone-order/
 - **Admin Dashboard**: Analytics, statistics, and order management
 - **Abilities API**: AI agent integration (WordPress 6.9+)
 - **Flexible placement**: Shortcode `[woo_phone_order]` + Gutenberg block + product page hooks
-- **Modern PHP**: PHP 8.0+, namespaces, PSR-4 autoloading, type hints
+- **Modern PHP**: PHP 8.2+, namespaces, PSR-4 autoloading, type hints
 
 ### Technical Details
 
@@ -219,7 +219,7 @@ if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 - [ ] Validate `readme.txt` format
 - [ ] Check for WordPress.org coding standards
 - [ ] Verify GPL licensing
-- [ ] Test on PHP 7.4+ and 8.0+
+- [ ] Test on PHP 8.2+
 
 ## Common Commands
 

@@ -41,7 +41,7 @@ final class Plugin {
 	 *
 	 * @var string
 	 */
-	public const MIN_PHP_VERSION = '8.0';
+	public const MIN_PHP_VERSION = '8.2';
 
 	/**
 	 * Minimum WordPress version
