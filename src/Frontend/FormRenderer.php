@@ -183,13 +183,15 @@ final class FormRenderer {
 			Plugin::VERSION
 		);
 
-		// Enqueue block styles.
-		wp_enqueue_style(
-			'wc-phone-order-block',
-			$plugin_url . 'build/phone-order-block/style-index.css',
-			array(),
-			Plugin::VERSION
-		);
+		// Enqueue block styles (built by npm run build, absent from a bare checkout).
+		if ( file_exists( Plugin::get_instance()->get_plugin_path() . 'build/phone-order-block/style-index.css' ) ) {
+			wp_enqueue_style(
+				'wc-phone-order-block',
+				$plugin_url . 'build/phone-order-block/style-index.css',
+				array(),
+				Plugin::VERSION
+			);
+		}
 
 		// Enqueue simple vanilla JS script (no Interactivity API).
 		wp_enqueue_script(

@@ -65,9 +65,17 @@ final class PhoneOrderBlock {
 	 * @return void
 	 */
 	public function register_block(): void {
+		$block_dir = Plugin::get_instance()->get_plugin_path() . 'build/phone-order-block';
+
+		// build/ is produced by npm run build and ships in the release zip. A
+		// copy of the repository without it would register the path as a name.
+		if ( ! file_exists( $block_dir . '/block.json' ) ) {
+			return;
+		}
+
 		// Register block from metadata.
 		register_block_type(
-			Plugin::get_instance()->get_plugin_path() . 'build/phone-order-block',
+			$block_dir,
 			array(
 				'render_callback' => array( $this, 'render_block' ),
 				'attributes'      => array(
