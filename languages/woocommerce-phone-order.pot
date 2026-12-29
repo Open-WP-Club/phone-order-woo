@@ -15,7 +15,7 @@ msgstr ""
 "X-Domain: woocommerce-phone-order\n"
 
 #: woo-phone-order.php:41
-msgid "Phone Order for WooCommerce requires PHP 8.0 or higher. Please update your PHP version."
+msgid "Phone Order for WooCommerce requires PHP 8.2 or higher. Please update your PHP version."
 msgstr ""
 
 #: woo-phone-order.php:52
