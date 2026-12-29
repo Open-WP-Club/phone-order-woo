@@ -154,7 +154,16 @@ WordPress Interactivity API is a modern framework for building reactive, dynamic
 
 ## Changelog
 
-### Version 2.0.2 (Latest)
+### Version 2.1.0 (Latest)
+
+- New: a "Keep data when the plugin is deleted" setting. Deleting the plugin from the Plugins screen now removes its settings and data unless the setting is ticked.
+- Phone order revenue and the top products on the dashboard are summed in the database instead of loading every order.
+- The block registers only when its build is present, so a copy of the repository without it prints no notices.
+- Declares WooCommerce as a required plugin.
+- Requires PHP 8.2.
+- Plugin header completed: requirements, licence and links.
+
+### Version 2.0.2
 
 - Variable products are ordered as the variation chosen on the page, with its stock reduced; without one the form asks for the options.
 - Signed-in customers' phone orders go to their own account.

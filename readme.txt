@@ -4,7 +4,7 @@ Tags: woocommerce, phone order, quick order, one-click order, simple checkout, g
 Requires at least: 6.9
 Tested up to: 7.1.4
 Requires PHP: 8.2
-Stable tag: 2.0.2
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,6 +77,14 @@ Yes! The plugin is fully compatible with WooCommerce's High Performance Order St
 3. Order created in admin
 
 == Changelog ==
+
+= 2.1.0 =
+* New: a "Keep data when the plugin is deleted" setting. Deleting the plugin from the Plugins screen now removes its settings and data unless the setting is ticked.
+* Phone order revenue and the top products on the dashboard are summed in the database instead of loading every order.
+* The block registers only when its build is present, so a copy of the repository without it prints no notices.
+* Declares WooCommerce as a required plugin.
+* Requires PHP 8.2.
+* Plugin header completed: requirements, licence and links.
 
 = 2.0.2 =
 * Fixed orders for variable products: the order now holds the variation chosen on the page (size, colour) and reduces its stock, instead of the parent product without options at its lowest price. Without a chosen variation the form asks for the options.
