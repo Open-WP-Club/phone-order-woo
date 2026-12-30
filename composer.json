@@ -49,7 +49,7 @@
     "scripts": {
         "phpcs": "phpcs",
         "phpcbf": "phpcbf",
-        "phpstan": "phpstan analyse -c phpstan.neon --memory-limit=1G",
+        "phpstan": "phpstan analyse --memory-limit=1G",
         "test": "phpunit",
         "check": "owc-check",
         "post-install-cmd": "test ! -f vendor/bin/owc-hooks || vendor/bin/owc-hooks install",
