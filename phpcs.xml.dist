@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<ruleset name="woocommerce-phone-order">
+	<description>Coding standard for woocommerce-phone-order: the shared Open WP Club rules.</description>
+
+	<file>woo-phone-order.php</file>
+	<file>uninstall.php</file>
+	<file>src</file>
+	<file>templates</file>
+
+	<rule ref="OpenWPClub"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="woocommerce-phone-order"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="woocommerce_phone_order"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
