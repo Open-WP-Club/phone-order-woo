@@ -1,0 +1,16 @@
+includes:
+	- vendor/openwpclub/dev-tools/phpstan/openwpclub.neon
+
+parameters:
+	paths:
+		- woo-phone-order.php
+		- uninstall.php
+		- src
+		- templates
+	scanFiles:
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+	ignoreErrors:
+		# The settings object is kept for code that will read it.
+		- '#Property OpenWPClub\\PhoneOrder\\Admin\\Dashboard::\$settings is never read#'
+		# The block name may be used by templates.
+		- '#Constant OpenWPClub\\PhoneOrder\\Blocks\\PhoneOrderBlock::BLOCK_NAME is unused#'
